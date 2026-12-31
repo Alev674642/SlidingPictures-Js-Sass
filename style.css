@@ -11,7 +11,7 @@ body {
   margin: 0;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  background-image: linear-gradient(180deg, white 0%, rgba(250, 196, 148, 0.116) 100%);
+  background-image: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(250, 196, 148, 0.116) 100%);
   color: rgba(0, 0, 0, 0.8);
 }
 
@@ -70,7 +70,7 @@ body {
 }
 
 .magical-underline {
-  background-image: linear-gradient(0deg, #a0ce8aab 0%, #a0ce8aab 100%);
+  background-image: linear-gradient(0deg, rgba(160, 206, 138, 0.6705882353) 0%, rgba(160, 206, 138, 0.6705882353) 100%);
   background-repeat: no-repeat;
   background-size: 100% 0em;
   background-position: 0 88%;
@@ -117,7 +117,8 @@ Mini menu (Responsive menu)
 */
 .mini-menu-right {
   display: none;
-  transition: max-height 0.5s ease-in-out;
+  visibility: hidden;
+  transition: max-height 0.5s ease-in-out, visibility 0.5s;
 }
 .mini-menu-right .menu-button {
   display: flex;
@@ -130,17 +131,19 @@ Mini menu (Responsive menu)
 }
 
 #button-menu-responsive {
-  opacity: 0;
+  display: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
   position: absolute;
   right: 2em;
   top: 1em;
-  background: #a0ce8aab;
+  background: rgba(160, 206, 138, 0.6705882353);
   width: 2em;
   height: 2em;
   overflow: hidden;
-  display: flex;
   border-radius: 7px;
-  transition: opacity 1s ease;
   align-items: center;
   justify-content: center;
 }
@@ -174,11 +177,12 @@ Mini menu (Responsive menu)
   padding: 1rem;
 }
 
-.opacity-zero {
+#button-mini-menu-close,
+#button-menu-responsive[aria-expanded=true] #button-mini-menu-hamburger {
   opacity: 0;
 }
 
-.opacity-one {
+#button-menu-responsive[aria-expanded=true] #button-mini-menu-close {
   opacity: 1;
 }
 
@@ -251,16 +255,22 @@ Mini menu (Responsive menu)
   font-size: 28px;
   color: rgba(0, 0, 0, 0.8);
   width: 10em;
-  outline: none;
   border: 1px solid transparent;
   transition: border 0.5s ease;
 }
 .input-passion::placeholder {
   font-size: 28px;
-  color: #000000c9;
+  color: rgba(0, 0, 0, 0.7882352941);
 }
 .input-passion:active, .input-passion:focus {
-  border: 1px solid #a0ce8aab;
+  border: 1px solid rgba(160, 206, 138, 0.6705882353);
+}
+
+.input-passion:focus-visible,
+.colonne:focus-visible,
+#button-menu-responsive:focus-visible {
+  outline: 3px solid rgba(0, 0, 0, 0.6);
+  outline-offset: 2px;
 }
 
 /*
@@ -340,8 +350,8 @@ Mini menu (Responsive menu)
   margin: 0;
   font-size: xx-large;
 }
-.gradient h3 p {
-  margin: 0;
+.gradient h3 span {
+  display: block;
 }
 .gradient h4 {
   color: white;
@@ -400,10 +410,10 @@ Mini menu (Responsive menu)
   color: rgba(0, 0, 0, 0.8);
 }
 .second-part .menu li.active {
-  border-bottom: 2px solid #a0ce8aab;
+  border-bottom: 2px solid rgba(160, 206, 138, 0.6705882353);
 }
 .second-part .menu li:hover {
-  border-bottom: 2px solid rgba(179, 179, 179, 0.6);
+  border-bottom: 2px solid rgba(70%, 70%, 70%, 0.6);
 }
 
 /*
@@ -418,7 +428,7 @@ FOOTER
   margin: auto 0 0 0;
   padding: 0;
   text-align: center;
-  background: #a0ce8aab;
+  background: rgba(160, 206, 138, 0.6705882353);
 }
 .footer .logos {
   margin: 0;
@@ -464,38 +474,35 @@ RESPONSIVE
   .logo {
     margin: 1em 0 auto 0;
   }
-
   .mini-menu-right {
     display: block;
     overflow: hidden;
     max-height: 0em;
   }
-
+  .mini-menu-right.open {
+    max-height: 15em;
+    visibility: visible;
+  }
   .menu-right {
     display: none;
   }
-
   .menu-nav {
     /*  background:red; */
     height: inherit;
     flex-direction: column;
   }
-
   .wt-black,
-.bg-black {
+  .bg-black {
     margin: 0 auto 0 1em;
   }
-
   #button-menu-responsive {
-    opacity: 100;
+    display: flex;
     margin: 0.6em 1em 0 0;
   }
-
   .main-section {
     flex-direction: column;
     height: inherit;
   }
-
   .left-section {
     margin: 0;
     padding: 0;
@@ -514,32 +521,26 @@ RESPONSIVE
     height: 4em;
     font-size: 20px;
   }
-
   .input-passion {
     font-size: 28px;
     padding-left: 1rem;
   }
-
   .right-section {
     align-items: center;
     flex-direction: column;
   }
-
   .colonne.active {
     width: 95%;
   }
   .colonne.active img {
     width: 100%;
   }
-
   .first-infos h3 {
     padding: 0 0;
   }
-
   .magical-underline {
     margin: 0.3rem 0;
   }
-
   .second-part .menu {
     flex-direction: column;
   }
@@ -551,6 +552,13 @@ RESPONSIVE
 @media all and (max-width: 450px) {
   .input-passion {
     width: 8em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
 

@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sliding and expanding pictures built with Sass and JavaScript."
+    />
     <link rel="stylesheet" href="style.css" />
     <title>Sliding pictures</title>
   </head>
@@ -43,14 +47,20 @@
           </ul>
         </div>
 
-        <div id="button-menu-responsive">
-          <span id="button-mini-menu-hamburger" class="opacity-one">
-            <img src="assets/hamburger-menu.svg" alt="icon-menu-hamburger" />
+        <button
+          type="button"
+          id="button-menu-responsive"
+          aria-expanded="false"
+          aria-controls="mini-menu-right"
+          aria-label="Open menu"
+        >
+          <span id="button-mini-menu-hamburger">
+            <img src="assets/hamburger-menu.svg" alt="" />
           </span>
-          <span id="button-mini-menu-close" class="opacity-zero">
-            <img src="assets/cancel-icon.svg" alt="icon-close-menu" />
+          <span id="button-mini-menu-close">
+            <img src="assets/cancel-icon.svg" alt="" />
           </span>
-        </div>
+        </button>
       </nav>
 
       <section class="main-section">
@@ -61,60 +71,61 @@
               type="text"
               class="input-passion"
               placeholder="Find your passion"
+              aria-label="Find your passion"
             />
             <button>Go</button>
           </form>
         </div>
         <div class="right-section">
-          <div class="colonne active">
+          <div class="colonne active" tabindex="0">
             <img
               class="boat-img"
               src="assets/boat1.jpg"
-              alt="mountains-picture-1"
+              alt="Rocky mountain peaks under a starry evening sky"
             />
             <div class="gradient">
               <div class="infos first-infos">
                 <h3>
-                  <p>Writing</p>
-                  <p>courses</p>
+                  <span>Writing</span>
+                  <span>courses</span>
                 </h3>
                 <h4>100 topics</h4>
               </div>
-              <div class="infos-vert first-infos">
+              <div class="infos-vert first-infos" aria-hidden="true">
                 <h3>Writing</h3>
               </div>
             </div>
           </div>
-          <div class="colonne">
-            <img class="boat-img" src="assets/boat2.jpg" alt="sea-picture-1" />
+          <div class="colonne" tabindex="0">
+            <img class="boat-img" src="assets/boat2.jpg" alt="Waves breaking on a rocky coast at sunset" />
             <div class="gradient">
               <div class="infos">
                 <h3>
-                  <p>Coding</p>
-                  <p>courses</p>
+                  <span>Coding</span>
+                  <span>courses</span>
                 </h3>
                 <h4>100 topics</h4>
               </div>
-              <div class="infos-vert">
+              <div class="infos-vert" aria-hidden="true">
                 <h3>Coding</h3>
               </div>
             </div>
           </div>
-          <div class="colonne">
+          <div class="colonne" tabindex="0">
             <img
               class="boat-img"
               src="assets/boat3.jpg"
-              alt="mountains-picture-2"
+              alt="Snowy mountain above a pine forest at sunset"
             />
             <div class="gradient">
               <div class="infos">
                 <h3>
-                  <p>Business</p>
-                  <p>courses</p>
+                  <span>Business</span>
+                  <span>courses</span>
                 </h3>
                 <h4>100 topics</h4>
               </div>
-              <div class="infos-vert">
+              <div class="infos-vert" aria-hidden="true">
                 <h3>Business</h3>
               </div>
             </div>

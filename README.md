@@ -1,5 +1,7 @@
 # SlidingPictures-Js-Sass
 
+![Sliding pictures home page](docs/capture.png)
+
 Website project implementing visual sliding and expanding picture, using Sass and Javascript.
 
 Link : https://alev674642.github.io/SlidingPictures-Js-Sass/
@@ -8,3 +10,5 @@ Link : https://alev674642.github.io/SlidingPictures-Js-Sass/
 
 Project inspired by a youtube challenge (Benjamin Code).
 
+
+Recompile the CSS: `npx --yes sass@1 styleSCSS.scss style.css`

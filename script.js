@@ -1,72 +1,30 @@
 document.addEventListener("DOMContentLoaded", function (event) {
-  let colonnesOfBoats = document.getElementsByClassName("colonne");
-  let intElemClientWidth = window.innerWidth;
-  console.log("intElemClientWidth " + intElemClientWidth);
+  const colonnes = document.querySelectorAll(".colonne");
+  const panels = document.querySelector(".right-section");
+  const smallScreen = window.matchMedia("(max-width: 1150px)");
 
-  colonnesOfBoats[0].addEventListener("mouseover", function (event) {
-    if (intElemClientWidth > 1150) {
-      colonnesOfBoats[1].classList.remove("active");
-      colonnesOfBoats[2].classList.remove("active");
-      colonnesOfBoats[0].classList.add("active");
-    }
-  });
-
-  colonnesOfBoats[1].addEventListener("mouseover", function (event) {
-    if (intElemClientWidth > 1150) {
-      colonnesOfBoats[0].classList.remove("active");
-      colonnesOfBoats[2].classList.remove("active");
-      colonnesOfBoats[1].classList.add("active");
-    }
-  });
-
-  colonnesOfBoats[2].addEventListener("mouseover", function (event) {
-    if (intElemClientWidth > 1150) {
-      colonnesOfBoats[1].classList.remove("active");
-      colonnesOfBoats[0].classList.remove("active");
-      colonnesOfBoats[2].classList.add("active");
-    }
-  });
-
-  colonnesOfBoats[1].addEventListener("mouseleave", function (event) {
-    if (intElemClientWidth > 1150) {
-      colonnesOfBoats[1].classList.remove("active");
-      colonnesOfBoats[2].classList.remove("active");
-      colonnesOfBoats[0].classList.add("active");
-    }
-  });
-  colonnesOfBoats[2].addEventListener("mouseleave", function (event) {
-    if (intElemClientWidth > 1150) {
-      colonnesOfBoats[1].classList.remove("active");
-      colonnesOfBoats[2].classList.remove("active");
-      colonnesOfBoats[0].classList.add("active");
-    }
-  });
-
-  window.addEventListener(
-    "resize",
-    function (event) {
-      intElemClientWidth = window.innerWidth;
-      console.log("resize event " + intElemClientWidth);
-      if (intElemClientWidth <= 1150) {
-        console.log("resize <= 1150");
-        colonnesOfBoats[0].classList.add("active");
-        colonnesOfBoats[1].classList.add("active");
-        colonnesOfBoats[2].classList.add("active");
-      } else {
-        colonnesOfBoats[1].classList.remove("active");
-        colonnesOfBoats[2].classList.remove("active");
-        colonnesOfBoats[0].classList.add("active");
-      }
-    },
-    true
-  );
-
-  if (intElemClientWidth <= 1150) {
-    console.log("resize <= 1150");
-    colonnesOfBoats[0].classList.add("active");
-    colonnesOfBoats[1].classList.add("active");
-    colonnesOfBoats[2].classList.add("active");
+  function activate(target) {
+    colonnes.forEach((c) =>
+      c.classList.toggle("active", smallScreen.matches || c === target)
+    );
   }
+
+  function handlePanel(event) {
+    const colonne = event.target.closest(".colonne");
+    if (colonne) activate(colonne);
+  }
+  ["mouseover", "focusin", "click"].forEach((type) =>
+    panels.addEventListener(type, handlePanel)
+  );
+  panels.addEventListener("mouseleave", () => activate(colonnes[0]));
+
+  function handleBreakpoint() {
+    // panels are all open on small screens: nothing to focus
+    colonnes.forEach((c) => (c.tabIndex = smallScreen.matches ? -1 : 0));
+    activate(colonnes[0]);
+  }
+  smallScreen.addEventListener("change", handleBreakpoint);
+  handleBreakpoint();
 
   //Second-art menu
   let secondPartMenuLi = document.querySelectorAll(".second-part .menu li");
@@ -79,45 +37,12 @@ document.addEventListener("DOMContentLoaded", function (event) {
     evt.currentTarget.classList.add("active");
   }
 
-  //0: menu hamburger closed, 1:menu hamburger open
-  var menuState = 0;
-  document
-    .getElementById("button-menu-responsive")
-    .addEventListener("click", (event) => {
-      if (menuState === 0) {
-        menuState = 1;
-
-        document.getElementById("mini-menu-right").style.maxHeight = "15em";
-
-        document
-          .getElementById("button-mini-menu-close")
-          .classList.remove("opacity-zero");
-        document
-          .getElementById("button-mini-menu-close")
-          .classList.add("opacity-one");
-
-        document
-          .getElementById("button-mini-menu-hamburger")
-          .classList.remove("opacity-one");
-        document
-          .getElementById("button-mini-menu-hamburger")
-          .classList.add("opacity-zero");
-      } else {
-        menuState = 0;
-        document.getElementById("mini-menu-right").style.maxHeight = "0em";
-        document
-          .getElementById("button-mini-menu-hamburger")
-          .classList.remove("opacity-zero");
-        document
-          .getElementById("button-mini-menu-hamburger")
-          .classList.add("opacity-one");
-
-        document
-          .getElementById("button-mini-menu-close")
-          .classList.remove("opacity-one");
-        document
-          .getElementById("button-mini-menu-close")
-          .classList.add("opacity-zero");
-      }
-    });
+  //Responsive menu
+  const menuButton = document.getElementById("button-menu-responsive");
+  const miniMenu = document.getElementById("mini-menu-right");
+  menuButton.addEventListener("click", () => {
+    const isOpen = miniMenu.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+  });
 });
